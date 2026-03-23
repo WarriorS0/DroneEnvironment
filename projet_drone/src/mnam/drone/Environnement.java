@@ -1,5 +1,7 @@
 package mnam.drone;
 
+import mnam.data.Cell;
+
 public class Environnement {
 	
 	private Drone drone;
@@ -13,5 +15,9 @@ public class Environnement {
 	
 	public int zoneOf(int posX, int posY) {
 		return 0;
+	}
+	
+	public Cell getNextCell() {
+		return new Cell();
 	}
 }
