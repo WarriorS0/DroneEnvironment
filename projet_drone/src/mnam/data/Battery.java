@@ -13,23 +13,19 @@ public class Battery {
 		level = n;
 	}
 	
-	public void increase() {
-		if(level + 1 > 100)
-			throw new IllegalStateException("Battery level already at 100");
-		level++;
+	public void increase(int n) {
+		if(level + n > 100)
+			throw new IllegalStateException("Impossible battery lvl");
+		level+=n;
 	}
 	
-	public void decrease() {
+	public void decrease(int n) {
 		if(level - 1 < 0)
-			throw new IllegalStateException("Battery level already at 0");
-		level--;
+			throw new IllegalStateException("Impossible battery lvl");
+		level-=n;
 	}
 	
 	public int getLevel() {
 		return level;
-	}
-	
-	public void fill() {
-		level = 100;
 	}
 }

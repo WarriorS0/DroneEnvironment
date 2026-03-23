@@ -22,4 +22,8 @@ public class Cell {
 	public boolean isDanger() {
 		return danger;
 	}
+	
+	public boolean equals(Cell c) {
+		return (this.x == c.getX() && this.y == c.getY());
+	}
 }

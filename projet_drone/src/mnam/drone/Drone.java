@@ -17,12 +17,19 @@ public class Drone {
 	
 	public Drone(Environnement env) {
 		this.pos = env.getCell(0, 0);
-		this.base = env.getCell(0, 0);
+		this.base = this.pos;
 		this.env = env;
 		this.visZones = new LinkedList<Integer>();
 		this.battery = new Battery();
 		
 		// update visZones with zoneOf
+		visZones.add(env.zoneOf(pos));
+	}
+	
+	private void add_visZone(Cell c) {
+		int zone = env.zoneOf(c);
+		if(!visZones.contains(zone))
+			visZones.add(zone);
 	}
 	
 	public void takeoff_cmd() {
@@ -48,5 +55,115 @@ public class Drone {
 	
 	public void move_step() {
 		Cell next = env.getNextCell(pos);
+		pos = next;
+		battery.decrease(1);
+		add_visZone(pos);
+		
+		if(next.isDanger())
+			obstacle_distance = 0;
+		else
+			obstacle_distance = 2;
+	}
+	
+	public void avoid_maneuver() {
+		if(crashed)
+			throw new IllegalStateException("Impossible maneuver: Drone is crashed");
+		if(!airborne)
+			throw new IllegalStateException("Impossible maneuver: Drone isn't in the air");
+		if(docked)
+			throw new IllegalStateException("Impossible maneuver: Drone is docked");
+		if(battery.getLevel() <= 1)
+			throw new IllegalStateException("Impossible maneuver: Baterry level must be > 1");
+		
+		List<Cell> safe = env.getNextSafeCell(pos);
+		
+		// At least 1 safe cell
+		if(safe.size() > 0) {
+			Cell new_c = safe.get(env.r.nextInt(safe.size()));
+			pos = new_c;
+			battery.decrease(2);
+			add_visZone(pos);
+			obstacle_distance = 2;
+		} else {
+			move_step();
+		}
+	}
+	
+	public void return_home() {
+		if(crashed)
+			throw new IllegalStateException("Impossible return_home: Drone is crashed");
+		if(!airborne)
+			throw new IllegalStateException("Impossible return_home: Drone isn't in the air");
+		if(docked)
+			throw new IllegalStateException("Impossible return_home: Drone is docked");
+		if(battery.getLevel() < 1)
+			throw new IllegalStateException("Impossible return_home: Baterry level must be > 0");
+		
+		int nextX = pos.getX();
+		int nextY = pos.getY();
+		if(pos.getX() < base.getX())
+			nextX = pos.getX()+1;
+		if(pos.getX() > base.getX())
+			nextX = pos.getX()-1;
+		if(pos.getY() < base.getY())
+			nextY = pos.getY()+1;
+		if(pos.getY() > base.getY())
+			nextY = pos.getY()-1;
+		
+		pos = env.getCell(nextX, nextY);
+		battery.decrease(1);
+		add_visZone(pos);
+		
+		if(pos.isDanger())
+			obstacle_distance = 0;
+		else
+			obstacle_distance = 2;
+	}
+	
+	public void dock_cmd() {
+		if(crashed)
+			throw new IllegalStateException("Impossible docking: Drone is crashed");
+		if(!airborne)
+			throw new IllegalStateException("Impossible docking: Drone isn't in the air");
+		if(docked)
+			throw new IllegalStateException("Impossible docking: Drone is already docked");
+		if(pos != base)
+			throw new IllegalStateException("Impossible docking: Drone must be at the base");
+		
+		docked = true;
+		airborne = false;
+	}
+	
+	public void undock_cmd() {
+		if(crashed)
+			throw new IllegalStateException("Impossible undocking: Drone is crashed");
+		if(airborne)
+			throw new IllegalStateException("Impossible undocking: Drone is in the air");
+		if(!docked)
+			throw new IllegalStateException("Impossible undocking: Drone isn't docked");
+		if(battery.getLevel() == 0)
+			throw new IllegalStateException("Impossible undocking: Battery must be strictly positive");
+	
+		docked = false;
+		airborne = true;
+	}
+	
+	public void charge_step() {
+		if(crashed)
+			throw new IllegalStateException("Impossible charging: Drone is crashed");
+		if(!docked)
+			throw new IllegalStateException("Impossible charging: Drone isn't docked");
+		
+		if(battery.getLevel() <= 95)
+			battery.increase(5);
+		else
+			battery.set(100);
+	}
+	
+	public void emergency_stop() {
+		crashed = true;
+		airborne = false;
+		docked = false;
+		obstacle_distance = 0;
 	}
 }
