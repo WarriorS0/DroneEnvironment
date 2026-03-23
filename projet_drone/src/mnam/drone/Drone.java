@@ -16,13 +16,13 @@ public class Drone {
 	private Battery battery;
 	
 	public Drone(Environnement env) {
-		this.pos = new Cell();
-		this.base = new Cell();
+		this.pos = env.getCell(0, 0);
+		this.base = env.getCell(0, 0);
 		this.env = env;
 		this.visZones = new LinkedList<Integer>();
 		this.battery = new Battery();
 		
-		// update visZones
+		// update visZones with zoneOf
 	}
 	
 	public void takeoff_cmd() {
@@ -38,10 +38,15 @@ public class Drone {
 			throw new IllegalStateException("Takeoff impossible: no battery");
 		
 		airborne = true;
+		
 		// update obstacle_distance
+		if(pos.isDanger())
+			obstacle_distance = 0;
+		else
+			obstacle_distance = 2;
 	}
 	
 	public void move_step() {
-		Cell next = env.getNextCell();
+		Cell next = env.getNextCell(pos);
 	}
 }
