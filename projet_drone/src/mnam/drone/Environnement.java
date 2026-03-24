@@ -21,7 +21,7 @@ public class Environnement {
 		this.cells = new HashMap<Integer, Cell>();
 		for(int x=0; x<= maxX; x++) {
 			for(int y=0; y<=maxY; y++) {
-				cells.put(y*maxY+x, new Cell(x,y));
+				cells.put(y*(maxX+1)+x, new Cell(x,y));
 			}
 		}
 		
@@ -39,7 +39,7 @@ public class Environnement {
 	}
 	
 	public Cell getCell(int posX, int posY) {
-		return cells.get(posY*maxX+posX);
+		return cells.get(posY*(maxX+1)+posX);
 	}
 	
 	public List<Cell> accessible(Cell c) {
