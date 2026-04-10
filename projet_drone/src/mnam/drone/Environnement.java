@@ -9,7 +9,7 @@ import java.util.HashMap;
 
 public class Environnement {
 	
-	private Drone drone;
+	// private Drone drone;
 	private int zoneCount, maxX, maxY;
 	private Map<Integer, Cell> cells;
 	public Random r;
@@ -28,9 +28,11 @@ public class Environnement {
 		r = new Random();
 	}
 	
+	/*
 	public void set(Drone drone) {
 		this.drone = drone;
 	}
+	*/
 	
 	public int zoneOf(Cell c) {
 		int num_case=c.getX()+1+(maxX+1)*(c.getY()+1);
