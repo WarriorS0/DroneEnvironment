@@ -182,4 +182,8 @@ public class Drone {
 	public Cell getPos() {
 		return pos;
 	}
+
+	public Cell getBase(){
+		return base;
+	}
 }
