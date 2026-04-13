@@ -6,7 +6,6 @@ import mnam.drone.Drone;
 import mnam.drone.Environnement;
 import java.util.List;
 import java.util.Scanner;
-import java.io.Reader;
 import java.util.LinkedList;
 
 public class InteractiveMain {
