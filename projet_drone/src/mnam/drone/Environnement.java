@@ -79,4 +79,8 @@ public class Environnement {
 		List<Cell> access = accessible(c);
 		return access.get(r.nextInt(access.size()));
 	}
+
+	public Cell getMax(){
+		return new Cell(maxX,maxY);
+	}
 }
