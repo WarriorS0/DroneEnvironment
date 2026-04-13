@@ -21,7 +21,6 @@ public class Drone {
 		this.env = env;
 		this.visZones = new LinkedList<Integer>();
 		this.battery = new Battery();
-		docked = true;
 		
 		// update visZones with zoneOf
 		visZones.add(env.zoneOf(pos));
@@ -195,7 +194,7 @@ public class Drone {
 	}
 
 	public void display(){
-	for(int i=0;i<=this.env.getMax().getY();i++){
+	for(int i=0;i<=this.env.getMax().getX();i++){
 		for (int j=0;j<=this.env.getMax().getY();j++){
 			if((i==base.getX())&&(j==base.getY()) && pos != base){
 				System.out.print("D ");
@@ -203,6 +202,8 @@ public class Drone {
 			else if(i == pos.getX() && j == pos.getY()) {
 				if(crashed)
 					System.out.print("💥");
+				else if(docked)
+					System.out.print("🔌");
 				else
 					System.out.print("✈ ");
 			}

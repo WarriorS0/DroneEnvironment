@@ -29,7 +29,7 @@ public class InteractiveMain {
 		
 		List<Action> actions = new LinkedList<Action>();
 		for(int x=0; x<=maxX; x++) {
-			for(int y=0; y<maxY; y++) {
+			for(int y=0; y<=maxY; y++) {
 				Cell c = env.getCell(x, y);
 				actions.add(new MoveAction(c));
 				actions.add(new AvoidAction(c));
@@ -39,6 +39,7 @@ public class InteractiveMain {
 		actions.add(new DockAction());
 		actions.add(new UndockAction());
 		actions.add(new EmergencyStopAction());
+		actions.add(new TakeOffAction());
 		
 		while(true) {
 			List<Action> possibleActions = new LinkedList<Action>();
@@ -49,9 +50,15 @@ public class InteractiveMain {
 			}
 			Scanner s = new Scanner(System.in);
 			drone.display();
+			System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
 			displayChoices(possibleActions);
 			int choice = s.nextInt();
 			possibleActions.get(choice).execute(drone);
+			
+			if(drone.crashed()) {
+				drone.display();
+				System.exit(0);
+			}
 		}
 	}
 }
