@@ -195,16 +195,22 @@ public class Drone {
 	}
 
 	public void display(){
-	for(int i=0;i<this.env.getMax().getY();i++){
-		for (int j=0;j<this.env.getMax().getY();j++){
-			if((i==base.getX())&&(j==base.getY())){
-				System.out.print("D");
+	for(int i=0;i<=this.env.getMax().getY();i++){
+		for (int j=0;j<=this.env.getMax().getY();j++){
+			if((i==base.getX())&&(j==base.getY()) && pos != base){
+				System.out.print("D ");
+			}
+			else if(i == pos.getX() && j == pos.getY()) {
+				if(crashed)
+					System.out.print("💥");
+				else
+					System.out.print("✈ ");
 			}
 			else if(env.getCell(i, j).isDanger()){
-				System.out.print("▨");
+				System.out.print("▨ ");
 			}
 			else{
-				System.out.print("□");
+				System.out.print("□ ");
 			}
 		}
 		System.out.print("\n");

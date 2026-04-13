@@ -38,6 +38,7 @@ public class InteractiveMain {
 		actions.add(new ChargeAction());
 		actions.add(new DockAction());
 		actions.add(new UndockAction());
+		actions.add(new EmergencyStopAction());
 		
 		while(true) {
 			List<Action> possibleActions = new LinkedList<Action>();
@@ -47,6 +48,7 @@ public class InteractiveMain {
 					possibleActions.add(a);
 			}
 			Scanner s = new Scanner(System.in);
+			drone.display();
 			displayChoices(possibleActions);
 			int choice = s.nextInt();
 			possibleActions.get(choice).execute(drone);
