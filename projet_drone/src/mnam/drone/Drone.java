@@ -166,4 +166,16 @@ public class Drone {
 		docked = false;
 		obstacle_distance = 0;
 	}
+	
+	public boolean docked() {
+		return docked;
+	}
+	
+	public boolean airborne() {
+		return airborne;
+	}
+	
+	public boolean crashed() {
+		return crashed;
+	}
 }
