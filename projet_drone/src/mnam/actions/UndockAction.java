@@ -6,19 +6,21 @@ public class UndockAction implements Action {
 
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		return new String("undock");
 	}
 
 	@Override
 	public boolean isPossible(Drone drone) {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		if((drone.getPos()).equals(drone.getBase())&&(drone.docked())){
+			return true;
+		}
+		return false;
 	}
 
 	@Override
 	public void execute(Drone drone) {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		if(isPossible(drone)){
+			drone.dock_cmd();
+		}
 	}
 }
