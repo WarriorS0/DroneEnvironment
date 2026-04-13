@@ -53,8 +53,7 @@ public class Drone {
 			obstacle_distance = 2;
 	}
 	
-	public void move_step() {
-		Cell next = env.getNextCell(pos);
+	public void move_step(Cell next) {
 		pos = next;
 		battery.decrease(1);
 		add_visZone(pos);
@@ -65,7 +64,7 @@ public class Drone {
 			obstacle_distance = 2;
 	}
 	
-	public void avoid_maneuver() {
+	public void avoid_maneuver(Cell next) {
 		if(crashed)
 			throw new IllegalStateException("Impossible maneuver: Drone is crashed");
 		if(!airborne)
@@ -75,18 +74,21 @@ public class Drone {
 		if(battery.getLevel() <= 1)
 			throw new IllegalStateException("Impossible maneuver: Baterry level must be > 1");
 		
-		List<Cell> safe = env.getNextSafeCell(pos);
+//		List<Cell> safe = env.getNextSafeCell(pos);
+//		
+//		// At least 1 safe cell
+//		if(safe.size() > 0) {
+//			Cell new_c = safe.get(env.r.nextInt(safe.size()));
+//			pos = new_c;
+//			battery.decrease(2);
+//			add_visZone(pos);
+//			obstacle_distance = 2;
+//		} else {
+//			move_step();
+//		}
 		
-		// At least 1 safe cell
-		if(safe.size() > 0) {
-			Cell new_c = safe.get(env.r.nextInt(safe.size()));
-			pos = new_c;
-			battery.decrease(2);
-			add_visZone(pos);
-			obstacle_distance = 2;
-		} else {
-			move_step();
-		}
+		move_step(next);
+		battery.decrease(1);
 	}
 	
 	public void return_home() {
@@ -185,5 +187,9 @@ public class Drone {
 
 	public Cell getBase(){
 		return base;
+	}
+	
+	public Battery battery() {
+		return battery;
 	}
 }

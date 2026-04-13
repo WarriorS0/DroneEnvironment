@@ -2,34 +2,36 @@ package mnam.actions;
 
 import mnam.data.Cell;
 import mnam.drone.Drone;
+import mnam.drone.Environnement;
 
 public class MoveAction implements Action {
 	
-	private Drone drone;
-	private Cell start, end;
+	private Cell dest;
 	
-	public MoveAction(Drone drone, Cell start, Cell end) {
-		this.drone = drone;
-		this.start = start;
-		this.end = end;
+	public MoveAction(Cell dest) {
+		this.dest = dest;
 	}
 
 	@Override
 	public String getName() {
-		return new String("move_step("+end.getX()+","+end.getY()+")");
+		return new String("move_step("+dest.getX()+","+dest.getY()+")");
 	}
 
 	@Override
 	public boolean isPossible(Drone drone) {
-		if(drone.docked() || !drone.airborne())
+		Environnement env = drone.env;
+		if(
+				drone.docked() || 
+				!drone.airborne() || 
+				!env.accessible(drone.getPos()).contains(dest) || 
+				drone.battery().getLevel() == 0)
 			return false;
 		return true;
 	}
 
 	@Override
 	public void execute(Drone drone) {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		drone.move_step(dest);
 	}
 
 }

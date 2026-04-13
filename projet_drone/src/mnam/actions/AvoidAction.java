@@ -1,24 +1,36 @@
 package mnam.actions;
 
+import mnam.data.Cell;
 import mnam.drone.Drone;
+import mnam.drone.Environnement;
 
 public class AvoidAction implements Action {
+	
+	private Cell dest;
+	
+	public AvoidAction(Cell dest) {
+		this.dest = dest;
+	}
 
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		return new String("avoid_maneuver("+dest.getX()+","+dest.getY()+")");
 	}
 
 	@Override
 	public boolean isPossible(Drone drone) {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		Environnement env = drone.env;
+		if(
+				drone.docked() || 
+				!drone.airborne() || 
+				!env.accessible(drone.getPos()).contains(dest) ||
+				drone.battery().getLevel() < 2)
+			return false;
+		return true;
 	}
 
 	@Override
 	public void execute(Drone drone) {
-		// TODO Auto-generated method stub
-		throw new RuntimeException("NYI");
+		drone.avoid_maneuver(dest);
 	}
 }
