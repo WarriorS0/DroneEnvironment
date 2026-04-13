@@ -8,7 +8,7 @@ import mnam.data.Battery;
 
 public class Drone {
 	
-	private Environnement env;
+	public Environnement env;
 	private int obstacle_distance;
 	private boolean docked, airborne, crashed;
 	private List<Integer> visZones;
@@ -177,5 +177,9 @@ public class Drone {
 	
 	public boolean crashed() {
 		return crashed;
+	}
+	
+	public Cell getPos() {
+		return pos;
 	}
 }
