@@ -18,6 +18,28 @@ public class InteractiveMain {
 		}
 	}
 	
+	public static void displayDroneFields(Drone drone) {
+		System.out.println("-- INFO DRONE --");
+		System.out.print("DOCKED : ");
+		if(drone.docked())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		
+		System.out.print("AIRBORNE : ");
+		if(drone.airborne())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		
+		System.out.print("CRASHED : ");
+		if(drone.crashed())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+	}
+	
 	public static void main(String args[]) {
 		
 		int maxX = 5;
@@ -50,14 +72,22 @@ public class InteractiveMain {
 			}
 			Scanner s = new Scanner(System.in);
 			drone.display();
-			System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+			System.out.println("");
+			displayDroneFields(drone);
+			System.out.println("");
 			displayChoices(possibleActions);
+			System.out.print("\nChoose a number: ");
 			int choice = s.nextInt();
-			possibleActions.get(choice).execute(drone);
 			
-			if(drone.crashed()) {
-				drone.display();
-				System.exit(0);
+			if(choice < possibleActions.size()) {
+				possibleActions.get(choice).execute(drone);
+				
+				if(drone.crashed()) {
+					drone.display();
+					System.out.println("");
+					displayDroneFields(drone);
+					System.exit(0);
+				}
 			}
 		}
 	}
