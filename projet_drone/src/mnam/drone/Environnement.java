@@ -41,6 +41,8 @@ public class Environnement {
 	}
 	
 	public Cell getCell(int posX, int posY) {
+		if(posX < 0 || posX > maxX || posY < 0 || posY > maxY)
+			return null;
 		return cells.get(posY*(maxX+1)+posX);
 	}
 	
