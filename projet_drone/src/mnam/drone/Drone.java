@@ -21,6 +21,7 @@ public class Drone {
 		this.env = env;
 		this.visZones = new LinkedList<Integer>();
 		this.battery = new Battery();
+		docked = true;
 		
 		// update visZones with zoneOf
 		visZones.add(env.zoneOf(pos));

@@ -20,7 +20,7 @@ public class UndockAction implements Action {
 	@Override
 	public void execute(Drone drone) {
 		if(isPossible(drone)){
-			drone.dock_cmd();
+			drone.undock_cmd();
 		}
 	}
 }
