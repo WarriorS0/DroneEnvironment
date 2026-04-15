@@ -6,7 +6,6 @@ import mnam.drone.Drone;
 import mnam.drone.Environnement;
 import java.util.List;
 import java.util.Scanner;
-import java.io.Reader;
 import java.util.LinkedList;
 
 public class InteractiveMain {
@@ -16,6 +15,28 @@ public class InteractiveMain {
 		for(int i=0; i<actions.size(); i++) {
 			System.out.println(i+": "+actions.get(i).getName());
 		}
+	}
+	
+	public static void displayDroneFields(Drone drone) {
+		System.out.println("-- INFO DRONE --");
+		System.out.print("DOCKED : ");
+		if(drone.docked())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		
+		System.out.print("AIRBORNE : ");
+		if(drone.airborne())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		
+		System.out.print("CRASHED : ");
+		if(drone.crashed())
+			System.out.print("✅\n");
+		else
+			System.out.print("❌\n");
+		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
 	}
 	
 	public static void main(String args[]) {
@@ -40,6 +61,7 @@ public class InteractiveMain {
 		actions.add(new UndockAction());
 		actions.add(new EmergencyStopAction());
 		actions.add(new TakeOffAction());
+		actions.add(new ReturnHomeAction());
 		
 		while(true) {
 			List<Action> possibleActions = new LinkedList<Action>();
@@ -50,14 +72,22 @@ public class InteractiveMain {
 			}
 			Scanner s = new Scanner(System.in);
 			drone.display();
-			System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+			System.out.println("");
+			displayDroneFields(drone);
+			System.out.println("");
 			displayChoices(possibleActions);
+			System.out.print("\nChoose a number: ");
 			int choice = s.nextInt();
-			possibleActions.get(choice).execute(drone);
 			
-			if(drone.crashed()) {
-				drone.display();
-				System.exit(0);
+			if(choice < possibleActions.size()) {
+				possibleActions.get(choice).execute(drone);
+				
+				if(drone.crashed()) {
+					drone.display();
+					System.out.println("");
+					displayDroneFields(drone);
+					System.exit(0);
+				}
 			}
 		}
 	}
