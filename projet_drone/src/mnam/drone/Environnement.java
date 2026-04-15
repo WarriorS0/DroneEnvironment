@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.HashMap;
+import java.lang.Math;
 
 public class Environnement {
 	
@@ -33,13 +34,21 @@ public class Environnement {
 		this.drone = drone;
 	}
 	*/
-	
+	/*/
 	public int zoneOf(Cell c) {
 		int num_case=c.getX()+1+(maxX+1)*(c.getY()+1);
 		int nb_case=(maxX+1)*(maxY+1);
 		return num_case/(nb_case/zoneCount)+1;
 	}
 	
+	*/
+
+	public int zoneOf(Cell c){
+		//Si on assume zonecount un carré
+		int num_ligne=(int) (c.getY()/((maxY+1)/Math.sqrt(zoneCount)));
+		int num_col=(int) (c.getX()/((maxX+1)/Math.sqrt(zoneCount)));
+		return num_ligne*(int)(((maxY+1)/Math.sqrt(zoneCount))) + num_col;
+	}
 	public Cell getCell(int posX, int posY) {
 		if(posX < 0 || posX > maxX || posY < 0 || posY > maxY)
 			return null;

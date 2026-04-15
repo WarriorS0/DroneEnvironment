@@ -201,17 +201,20 @@ public class Drone {
 			}
 			else if(i == pos.getX() && j == pos.getY()) {
 				if(crashed)
-					System.out.print("💥");
+					System.out.print("💥 ");
 				else if(docked)
-					System.out.print("🔌");
+					System.out.print("🔌 ");
 				else
 					System.out.print("✈ ");
 			}
 			else if(env.getCell(i, j).isDanger()){
 				System.out.print("▨ ");
 			}
+			else if(visZones.contains(env.zoneOf(env.getCell(i, j)))){
+				System.out.print("🟩");
+			}
 			else{
-				System.out.print("□ ");
+				System.out.print("⬛");
 			}
 		}
 		System.out.print("\n");
