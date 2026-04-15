@@ -197,24 +197,32 @@ public class Drone {
 	for(int i=0;i<=this.env.getMax().getX();i++){
 		for (int j=0;j<=this.env.getMax().getY();j++){
 			if((i==base.getX())&&(j==base.getY()) && pos != base){
-				System.out.print("D ");
+				System.out.print("🏠 ");
 			}
 			else if(i == pos.getX() && j == pos.getY()) {
 				if(crashed)
-					System.out.print("💥");
+					System.out.print("💥 ");
 				else if(docked)
 					System.out.print("🔌");
 				else
-					System.out.print("✈ ");
+					System.out.print("✈️ ");
 			}
 			else if(env.getCell(i, j).isDanger()){
 				System.out.print("▨ ");
 			}
 			else{
-				System.out.print("□ ");
+				if(visZones.contains(env.zoneOf(env.getCell(i,j)))) {
+					System.out.print("🟩 ");
+				} else {
+					System.out.print("⬛ ");
+				}
 			}
 		}
 		System.out.print("\n");
+	}
+	System.out.print("Visited Zones: ");
+	for(int i=0; i<visZones.size(); i++) {
+		System.out.print(visZones.get(i).toString() + " ");
 	}
 }
 }

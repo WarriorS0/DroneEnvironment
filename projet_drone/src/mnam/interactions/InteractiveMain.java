@@ -61,6 +61,7 @@ public class InteractiveMain {
 		actions.add(new UndockAction());
 		actions.add(new EmergencyStopAction());
 		actions.add(new TakeOffAction());
+		actions.add(new ReturnHomeAction());
 		
 		while(true) {
 			List<Action> possibleActions = new LinkedList<Action>();
