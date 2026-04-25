@@ -123,10 +123,16 @@ public class Drone {
 		battery.decrease(1);
 		add_visZone(pos);
 		
-		if(pos.isDanger())
-			obstacle_distance = 0;
-		else
-			obstacle_distance = 2;
+		if(pos.isDanger()){
+				obstacle_distance = 0;
+				this.crashed=true;
+				this.airborne=false;
+				System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
+				return;
+			}
+			else{
+				obstacle_distance=2;
+			}
 	}
 	
 	public void dock_cmd() {
