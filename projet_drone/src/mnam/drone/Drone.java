@@ -201,8 +201,11 @@ public class Drone {
 	}
 
 	public void display(){
+		int sideCount = (int) Math.ceil(Math.sqrt(env.getZoneCount()));
 	for(int i=0;i<=this.env.getMax().getX();i++){
 		for (int j=0;j<=this.env.getMax().getY();j++){
+			Cell currentCell = env.getCell(i, j);
+            int currentZone = env.zoneOf(currentCell);
 			if((i==base.getX())&&(j==base.getY()) && pos != base){
 				System.out.print("🏠");
 			}
@@ -221,7 +224,14 @@ public class Drone {
 				System.out.print("🟩");
 			}
 			else{
-				System.out.print("⬛");
+				int zoneRow = (currentZone - 1) / sideCount;
+                int zoneCol = (currentZone - 1) % sideCount;
+
+                if ((zoneRow + zoneCol) % 2 == 0) {
+                    System.out.print("⬛");
+                } else {
+                    System.out.print("⬜");
+                }
 			}
 		}
 		System.out.print("\n");

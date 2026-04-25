@@ -113,4 +113,7 @@ public class Environnement {
 	public Cell getMax(){
 		return new Cell(maxX,maxY);
 	}
+	public int getZoneCount(){
+		return zoneCount;
+	}
 }
