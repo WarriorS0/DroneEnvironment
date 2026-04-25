@@ -1,5 +1,6 @@
 package mnam.drone;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -219,9 +220,14 @@ public class Drone {
 		}
 		System.out.print("\n");
 	}
-	System.out.print("Visited Zones: ");
-	for(int i=0; i<visZones.size(); i++) {
-		System.out.print(visZones.get(i).toString() + " ");
+	// System.out.print("Visited Zones: ");
+	// for(int i=0; i<visZones.size(); i++) {
+	// 	System.out.print(visZones.get(i).toString() + " ");
+	// }
+	List<Integer> sortedZones = new LinkedList<>(visZones);
+	sortedZones.sort(null);
+	for (Integer z : sortedZones) {
+    	System.out.print(z + " ");
 	}
 }
 }
