@@ -13,6 +13,7 @@ public class Environnement {
 	// private Drone drone;
 	private int zoneCount, maxX, maxY;
 	private Map<Integer, Cell> cells;
+	private int baseX, baseY;
 	public Random r;
 	
 	public Environnement(int maxX, int maxY, int zoneCount) {
@@ -34,7 +35,20 @@ public class Environnement {
 		this.drone = drone;
 	}
 	*/
-	
+	public void setBaseCoords(int x, int y) {
+    this.baseX = x;
+    this.baseY = y;
+	}
+
+	public int getBaseX() { return baseX; }
+	public int getBaseY() { return baseY; }
+
+	public void setDanger(int x, int y) {
+    Cell c = getCell(x, y);
+    if (c != null) {
+        c.setDanger(true); // Nécessite setDanger dans la classe Cell
+    }
+}
 
 	public int zoneOf(Cell c) {
     int sideCount = (int) Math.ceil(Math.sqrt(zoneCount));

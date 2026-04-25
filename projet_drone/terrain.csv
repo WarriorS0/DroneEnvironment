@@ -1,0 +1,21 @@
+# ==========================================
+# CONFIGURATION DU TERRAIN - PROJET DRONE
+# ==========================================
+
+# Format des paramètres : PARAM,nom,valeur
+PARAM,maxX,8
+PARAM,maxY,8
+PARAM,zoneCount,9
+
+# Format de la base : BASE,x,y
+# C'est ici que le drone apparaîtra
+BASE,0,0
+
+# Format des dangers : DANGER,x,y
+# Ces cases provoqueront un crash
+DANGER,2,0
+DANGER,2,1
+DANGER,2,2
+DANGER,5,5
+DANGER,5,6
+DANGER,6,5

@@ -2,7 +2,7 @@ package mnam.data;
 
 public class Cell {
 	private int x, y;
-	private boolean danger;
+	private boolean danger=false;
 	
 	public Cell() {}
 	
@@ -19,6 +19,10 @@ public class Cell {
 		return y;
 	}
 	
+	public void setDanger(boolean danger){
+		this.danger=danger;
+	}
+
 	public boolean isDanger() {
 		return danger;
 	}

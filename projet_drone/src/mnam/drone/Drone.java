@@ -17,7 +17,7 @@ public class Drone {
 	private Battery battery;
 	
 	public Drone(Environnement env) {
-		this.pos = env.getCell(0, 0);
+		this.pos = env.getCell(env.getBaseX(), env.getBaseY());
 		this.base = this.pos;
 		this.env = env;
 		this.visZones = new LinkedList<Integer>();
@@ -57,12 +57,18 @@ public class Drone {
 	public void move_step(Cell next) {
 		pos = next;
 		battery.decrease(1);
-		add_visZone(pos);
 		
-		if(next.isDanger())
+		if(pos.isDanger()){
 			obstacle_distance = 0;
+			this.crashed=true;
+			this.airborne=false;
+			System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
+			return;
+		}
 		else
 			obstacle_distance = 2;
+
+		add_visZone(pos);
 	}
 	
 	public void avoid_maneuver(Cell next) {
@@ -209,7 +215,7 @@ public class Drone {
 					System.out.print("✈️ ");
 			}
 			else if(env.getCell(i, j).isDanger()){
-				System.out.print("▨ ");
+				System.out.print("🟥");
 			}
 			else if(visZones.contains(env.zoneOf(env.getCell(i, j)))){
 				System.out.print("🟩");
@@ -226,6 +232,7 @@ public class Drone {
 	// }
 	List<Integer> sortedZones = new LinkedList<>(visZones);
 	sortedZones.sort(null);
+	System.out.print("Zones visitées: ");
 	for (Integer z : sortedZones) {
     	System.out.print(z + " ");
 	}
