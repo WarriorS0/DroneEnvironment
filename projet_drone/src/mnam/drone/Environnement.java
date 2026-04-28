@@ -48,7 +48,41 @@ public class Environnement {
     if (c != null) {
         c.setDanger(true); // Nécessite setDanger dans la classe Cell
     }
-}
+	}
+
+	public void setZoneDanger(int x1, int y1, int x2, int y2){
+		for(int i=Math.min(x1,x2);i<=Math.max(x1,x2);i++){
+			for(int j=Math.min(y1,y2);j<=Math.max(y1,y2);j++){
+				Cell c = getCell(i, j);
+    			if (c != null) {
+        			c.setDanger(true); // Nécessite setDanger dans la classe Cell
+    			}
+			}
+		}
+	}
+
+	public void setDiagonaleDanger(int x1,int y1,int x2, int y2){
+		int pas_x,pas_y;
+		int dx = x2 - x1;
+		int dy = y2 - y1;
+		if(dx>0){
+			pas_x=1;
+		}
+		else{pas_x=-1;}
+		if(dy>0){
+			pas_y=1;
+		}
+		else{pas_y=-1;}
+		if(Math.abs(dx) != Math.abs(dy)){
+			return;
+		}
+		for(int i=0;i<x2-x1;i++){
+			Cell c=getCell(x1 + i*pas_x, y1 + i*pas_y);
+			if(c!=null){
+				c.setDanger(true);
+			}
+		}
+	}
 
 	public int zoneOf(Cell c) {
     int sideCount = (int) Math.ceil(Math.sqrt(zoneCount));

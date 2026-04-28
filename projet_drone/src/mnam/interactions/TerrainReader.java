@@ -26,10 +26,21 @@ public class TerrainReader {
                     case "DANGER":
                         if (env != null) env.setDanger(Integer.parseInt(tokens[1]), Integer.parseInt(tokens[2]));
                         break;
+                    case "ZONE_DANGER":
+                        if(env!=null) env.setZoneDanger(Integer.parseInt(tokens[1]),Integer.parseInt(tokens[2]),Integer.parseInt(tokens[3]),Integer.parseInt(tokens[4]));
+                        break;
+                    case "LIGNE_DANGER":
+                        if(env!=null) env.setZoneDanger(Integer.parseInt(tokens[1]),Integer.parseInt(tokens[2]),Integer.parseInt(tokens[1]),Integer.parseInt(tokens[3]));
+                        break;
+                    case "COLONNE_DANGER":
+                        if(env!=null) env.setZoneDanger(Integer.parseInt(tokens[2]),Integer.parseInt(tokens[1]),Integer.parseInt(tokens[3]),Integer.parseInt(tokens[1]));
+                        break;
+                    case "DIAGONALE_DANGER":
+                        if(env!=null) env.setDiagonaleDanger(Integer.parseInt(tokens[1]),Integer.parseInt(tokens[2]),Integer.parseInt(tokens[3]),Integer.parseInt(tokens[4]));
+
                 }
             }
         } catch (IOException e) {
-            // Affiche le chemin absolu pour vous aider à déboguer
             File f = new File(path);
             System.err.println("Fichier non trouvé ! Java a cherché ici : " + f.getAbsolutePath());
         }
