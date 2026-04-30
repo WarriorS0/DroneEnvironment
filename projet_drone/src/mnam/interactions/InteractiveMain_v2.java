@@ -37,6 +37,7 @@ public class InteractiveMain_v2 {
 		else
 			System.out.print("❌\n");
 		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+		System.out.println("Probabilité de crash : "+drone.proba_crash+"%");
 	}
     public static void main(String args[]) {
         TerrainReader reader = new TerrainReader();
@@ -45,6 +46,7 @@ public class InteractiveMain_v2 {
         Environnement env = new Environnement(reader.maxX, reader.maxY, reader.zoneCount);
         reader.load("terrain.csv", env);
         Drone drone = new Drone(env);
+        drone.proba_crash = reader.proba_crash;
         
         List<Action> actions = new LinkedList<Action>();
 		for(int x=0; x<=reader.maxX; x++) {

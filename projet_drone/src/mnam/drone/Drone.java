@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 import mnam.data.Cell;
 import mnam.data.Battery;
@@ -17,6 +18,7 @@ public class Drone {
 	private Cell pos, base;
 	private Battery battery;
 	private int step;
+	public int proba_crash;
 	
 	public Drone(Environnement env) {
 		this.pos = env.getCell(env.getBaseX(), env.getBaseY());
@@ -79,11 +81,13 @@ public class Drone {
 		battery.decrease(1);
 		
 		if(pos.isDanger()){
-			obstacle_distance = 0;
-			this.crashed=true;
-			this.airborne=false;
-			// System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
-			return;
+			boolean crash=try_crash();
+			if(crash){
+				return;
+			}
+			else{
+				obstacle_distance=2;
+			}
 		}
 		else
 			obstacle_distance = 2;
@@ -145,10 +149,8 @@ public class Drone {
 		add_visZone(pos);
 		
 		if(pos.isDanger()){
-				obstacle_distance = 0;
-				this.crashed=true;
-				this.airborne=false;
-				// System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
+			boolean crash=try_crash();
+			if(crash){
 				return;
 			}
 			else{
@@ -206,6 +208,19 @@ public class Drone {
 		docked = false;
 		obstacle_distance = 0;
 		step++;
+	}
+
+	public boolean try_crash(){
+        Random r = new Random();
+        int val = r.nextInt(100);
+        int chance = Math.max(0, Math.min(100, proba_crash));
+        if(val < chance){
+            crashed = true;
+            airborne = false;
+            docked = false;
+            obstacle_distance = 0;
+		}
+		return false;
 	}
 	
 	public boolean docked() {
@@ -290,18 +305,20 @@ public class Drone {
 	                }
 				}
 			}
-			System.out.print("\n");
+                }
+			}
 		}
-		// System.out.print("Visited Zones: ");
-		// for(int i=0; i<visZones.size(); i++) {
-		// 	System.out.print(visZones.get(i).toString() + " ");
-		// }
-		List<Integer> sortedZones = new LinkedList<>(visZones);
-		sortedZones.sort(null);
-		System.out.print("Zones visitées: ");
-		for (Integer z : sortedZones) {
-	    	System.out.print(z + " ");
-		}
-		System.out.println("");
+		System.out.print("\n");
 	}
+	// System.out.print("Visited Zones: ");
+	// for(int i=0; i<visZones.size(); i++) {
+	// 	System.out.print(visZones.get(i).toString() + " ");
+	// }
+	List<Integer> sortedZones = new LinkedList<>(visZones);
+	sortedZones.sort(null);
+	System.out.print("Zones visitées: ");
+	for (Integer z : sortedZones) {
+    	System.out.print(z + " ");
+	}
+}
 }

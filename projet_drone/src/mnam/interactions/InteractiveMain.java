@@ -37,13 +37,14 @@ public class InteractiveMain {
 		else
 			System.out.print("❌\n");
 		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+		System.out.println("Probabilité de crash : "+drone.proba_crash+"%");
 	}
 	
 	public static void main(String args[]) {
 		
-		int maxX = 5;
-		int maxY = 5;
-		int zoneCount = 4;
+		int maxX = 8;
+		int maxY = 8;
+		int zoneCount = 9;
 		
 		Environnement env = new Environnement(maxX, maxY, zoneCount);
 		Drone drone = new Drone(env);

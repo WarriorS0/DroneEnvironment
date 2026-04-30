@@ -29,6 +29,7 @@ public class AutoMain {
 		else
 			System.out.print("❌\n");
 		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+        System.out.println("Probabilité de crash : "+drone.proba_crash+"%");
 	}
 
     public static void ralentir(int millisecondes) {
@@ -45,6 +46,7 @@ public class AutoMain {
         Environnement env = new Environnement(reader.maxX, reader.maxY, reader.zoneCount);
         reader.load("terrain.csv", env);
         Drone drone = new Drone(env);
+        drone.proba_crash = reader.proba_crash;
 
 
         ActionsReader actionReader = new ActionsReader();

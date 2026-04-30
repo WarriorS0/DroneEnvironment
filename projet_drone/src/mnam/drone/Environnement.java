@@ -76,7 +76,7 @@ public class Environnement {
 		if(Math.abs(dx) != Math.abs(dy)){
 			return;
 		}
-		for(int i=0;i<x2-x1;i++){
+		for(int i=0;i<=x2-x1;i++){
 			Cell c=getCell(x1 + i*pas_x, y1 + i*pas_y);
 			if(c!=null){
 				c.setDanger(true);
