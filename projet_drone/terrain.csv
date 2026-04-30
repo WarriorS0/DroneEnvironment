@@ -1,10 +1,10 @@
-# CONFIGURATION TERRAIN 16x16 - SANS DIAGONALES
-PARAM,maxX,15
-PARAM,maxY,15
-PARAM,zoneCount,16
+# CONFIGURATION TERRAIN 16x16 - SANS DIAGONALES,,
+PARAM,maxX,11
+PARAM,maxY,11
+PARAM,zoneCount,4
 BASE,0,0
-
-# Obstacles (Murs laissant des passages en ligne droite)
+,,
+# Obstacles (Murs laissant des passages en ligne droite),,
 DANGER,4,0
 DANGER,4,1
 DANGER,4,2

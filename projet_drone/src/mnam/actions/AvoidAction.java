@@ -24,6 +24,7 @@ public class AvoidAction implements Action {
 				drone.docked() || 
 				!drone.airborne() || 
 				!env.accessible(drone.getPos()).contains(dest) ||
+				dest.isDanger() ||
 				drone.battery().getLevel() < 2)
 			return false;
 		return true;

@@ -11,7 +11,7 @@ public class UndockAction implements Action {
 
 	@Override
 	public boolean isPossible(Drone drone) {
-		if((drone.getPos()).equals(drone.getBase())&&(drone.docked())&&!drone.crashed()){
+		if((drone.getPos()).equals(drone.getBase())&&(drone.docked())&&!drone.crashed()&&drone.battery().getLevel()>0){
 			return true;
 		}
 		return false;

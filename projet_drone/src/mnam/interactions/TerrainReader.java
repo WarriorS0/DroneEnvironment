@@ -12,6 +12,7 @@ public class TerrainReader {
             while ((line = br.readLine()) != null) {
                 if (line.startsWith("#") || line.trim().isEmpty()) continue;
                 String[] tokens = line.split(",");
+                if(tokens.length == 0) continue; 
                 String type = tokens[0].trim().toUpperCase();
 
                 switch (type) {
