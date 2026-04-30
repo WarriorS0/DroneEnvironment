@@ -3,7 +3,7 @@ package mnam.drone;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-
+import java.util.Random;
 import mnam.data.Cell;
 import mnam.data.Battery;
 
@@ -15,6 +15,7 @@ public class Drone {
 	private List<Integer> visZones;
 	private Cell pos, base;
 	private Battery battery;
+	public int proba_crash;
 	
 	public Drone(Environnement env) {
 		this.pos = env.getCell(env.getBaseX(), env.getBaseY());
@@ -48,10 +49,15 @@ public class Drone {
 		airborne = true;
 		
 		// update obstacle_distance
-		if(pos.isDanger())
-			obstacle_distance = 0;
-		else
-			obstacle_distance = 2;
+		if(pos.isDanger()){
+			boolean crash=try_crash();
+			if(crash){
+				return;
+			}
+			else{
+				obstacle_distance=2;
+			}
+		}
 	}
 	
 	public void move_step(Cell next) {
@@ -59,11 +65,13 @@ public class Drone {
 		battery.decrease(1);
 		
 		if(pos.isDanger()){
-			obstacle_distance = 0;
-			this.crashed=true;
-			this.airborne=false;
-			System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
-			return;
+			boolean crash=try_crash();
+			if(crash){
+				return;
+			}
+			else{
+				obstacle_distance=2;
+			}
 		}
 		else
 			obstacle_distance = 2;
@@ -124,15 +132,14 @@ public class Drone {
 		add_visZone(pos);
 		
 		if(pos.isDanger()){
-				obstacle_distance = 0;
-				this.crashed=true;
-				this.airborne=false;
-				System.out.println("💥 BOOM ! Le drone a percuté un obstacle en " + pos.getX() + "," + pos.getY());
+			boolean crash=try_crash();
+			if(crash){
 				return;
 			}
 			else{
 				obstacle_distance=2;
 			}
+		}
 	}
 	
 	public void dock_cmd() {
@@ -180,6 +187,19 @@ public class Drone {
 		airborne = false;
 		docked = false;
 		obstacle_distance = 0;
+	}
+
+	public boolean try_crash(){
+        Random r = new Random();
+        int val = r.nextInt(100);
+        int chance = Math.max(0, Math.min(100, proba_crash));
+        if(val < chance){
+            crashed = true;
+            airborne = false;
+            docked = false;
+            obstacle_distance = 0;
+		}
+		return false;
 	}
 	
 	public boolean docked() {

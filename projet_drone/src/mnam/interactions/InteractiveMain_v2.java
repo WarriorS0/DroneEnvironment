@@ -37,6 +37,7 @@ public class InteractiveMain_v2 {
 		else
 			System.out.print("❌\n");
 		System.out.println("🔋Drone Battery: "+drone.battery().getLevel()+"%");
+		System.out.println("Probabilité de crash : "+drone.proba_crash+"%");
 	}
     public static void main(String args[]) {
         // 1. Créer l'instance du lecteur
@@ -55,6 +56,7 @@ public class InteractiveMain_v2 {
 
         // 5. Création du drone (il se placera automatiquement sur la base via le constructeur)
         Drone drone = new Drone(env);
+        drone.proba_crash = reader.proba_crash;
         
         // ... reste de votre code (boucle d'actions) ...
         List<Action> actions = new LinkedList<Action>();
