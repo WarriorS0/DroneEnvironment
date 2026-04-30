@@ -156,6 +156,7 @@ public class Drone {
 			else{
 				obstacle_distance=2;
 			}
+		}
 		step++;
 	}
 	
@@ -305,20 +306,13 @@ public class Drone {
 	                }
 				}
 			}
-                }
-			}
 		}
 		System.out.print("\n");
+		List<Integer> sortedZones = new LinkedList<>(visZones);
+		sortedZones.sort(null);
+		System.out.print("Zones visitées: ");
+		for (Integer z : sortedZones) {
+	    	System.out.print(z + " ");
+		}
 	}
-	// System.out.print("Visited Zones: ");
-	// for(int i=0; i<visZones.size(); i++) {
-	// 	System.out.print(visZones.get(i).toString() + " ");
-	// }
-	List<Integer> sortedZones = new LinkedList<>(visZones);
-	sortedZones.sort(null);
-	System.out.print("Zones visitées: ");
-	for (Integer z : sortedZones) {
-    	System.out.print(z + " ");
-	}
-}
 }
